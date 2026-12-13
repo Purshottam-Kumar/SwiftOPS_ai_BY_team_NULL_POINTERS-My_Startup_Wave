@@ -586,9 +586,12 @@ export class SimulationApiError extends Error {
   }
 }
 
-const apiBaseUrl = (
-  import.meta.env.VITE_API_BASE_URL?.trim() || '/api'
+const rawApiBase = (
+  import.meta.env.VITE_API_BASE_URL?.trim() || ''
 ).replace(/\/+$/, '')
+const apiBaseOrigin = rawApiBase.endsWith('/api')
+  ? rawApiBase.slice(0, -4)
+  : rawApiBase
 
 async function requestJson<T>(
   path: string,
@@ -600,7 +603,7 @@ async function requestJson<T>(
     headers.set('Content-Type', 'application/json')
   }
 
-  const response = await fetch(`${apiBaseUrl}${path}`, {
+  const response = await fetch(`${apiBaseOrigin}${path}`, {
     ...init,
     headers,
   })
@@ -667,7 +670,7 @@ function getErrorMessage(detail: unknown): string | undefined {
 
 export const simulationApi = {
   start(request: SimulationRequest, signal?: AbortSignal) {
-    return requestJson<SimulationAcceptedResponse>('/simulations', {
+    return requestJson<SimulationAcceptedResponse>('/api/simulations', {
       method: 'POST',
       body: JSON.stringify(request),
       signal,
@@ -676,14 +679,14 @@ export const simulationApi = {
 
   getStatus(jobId: string, signal?: AbortSignal) {
     return requestJson<SimulationStatusResponse>(
-      `/simulations/${encodeURIComponent(jobId)}`,
+      `/api/simulations/${encodeURIComponent(jobId)}`,
       { signal },
     )
   },
 
   getResults(jobId: string, signal?: AbortSignal) {
     return requestJson<SimulationResultsResponse>(
-      `/simulations/${encodeURIComponent(jobId)}/results`,
+      `/api/simulations/${encodeURIComponent(jobId)}/results`,
       { signal },
     )
   },
@@ -697,7 +700,7 @@ export const simulationApi = {
       after_sequence: String(afterSequence),
     })
     return requestJson<SimulationSnapshotsResponse>(
-      `/simulations/${encodeURIComponent(jobId)}/snapshots?${query}`,
+      `/api/simulations/${encodeURIComponent(jobId)}/snapshots?${query}`,
       { signal },
     )
   },
@@ -708,7 +711,7 @@ export const simulationApi = {
     signal?: AbortSignal,
   ) {
     return requestJson<DisruptionInjectionResponse>(
-      `/simulations/${encodeURIComponent(jobId)}/inject`,
+      `/api/simulations/${encodeURIComponent(jobId)}/inject`,
       {
         method: 'POST',
         body: JSON.stringify(request),
@@ -729,7 +732,7 @@ export const benchmarkApi = {
       seed: String(seed),
     })
     return requestJson<BenchmarkComparisonResponse>(
-      `/benchmarks/compare?${query}`,
+      `/api/benchmarks/compare?${query}`,
       { signal },
     )
   },
@@ -737,7 +740,7 @@ export const benchmarkApi = {
 
 export const comparisonApi = {
   start(request: ComparisonRequest, signal?: AbortSignal) {
-    return requestJson<ComparisonAcceptedResponse>('/comparisons', {
+    return requestJson<ComparisonAcceptedResponse>('/api/comparisons', {
       method: 'POST',
       body: JSON.stringify(request),
       signal,
@@ -746,14 +749,14 @@ export const comparisonApi = {
 
   getStatus(jobId: string, signal?: AbortSignal) {
     return requestJson<ComparisonStatusResponse>(
-      `/comparisons/${encodeURIComponent(jobId)}`,
+      `/api/comparisons/${encodeURIComponent(jobId)}`,
       { signal },
     )
   },
 
   getResults(jobId: string, signal?: AbortSignal) {
     return requestJson<ComparisonResultsResponse>(
-      `/comparisons/${encodeURIComponent(jobId)}/results`,
+      `/api/comparisons/${encodeURIComponent(jobId)}/results`,
       { signal },
     )
   },
