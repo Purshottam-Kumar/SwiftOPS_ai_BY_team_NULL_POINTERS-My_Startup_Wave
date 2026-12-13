@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Editors and operating systems
+.DS_Store
+.vscode/
+
+# Databases, logs, and temporary files
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.tmp
+.vite/
+
+# Local agent tooling
+.agents/
+
+# Generated benchmark JSON. The demo artifact stays in the repository.
+backend/*.json
+!backend/final-demo-selective-surge-seeds-91-120.json
+
+# Presentation binary
+presentation/SwiftOps_AI_Hackathon_Pitch.pptx

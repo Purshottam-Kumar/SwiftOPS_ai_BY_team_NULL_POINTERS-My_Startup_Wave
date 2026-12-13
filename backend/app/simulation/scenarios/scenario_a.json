@@ -1,0 +1,31 @@
+{
+  "id": "A",
+  "name": "Evening-rush surge",
+  "description": "High evening order volume with concentrated demand surge around Indiranagar and peak traffic slowdown.",
+  "duration_minutes": 240.0,
+  "arrival_rate_per_hour": 72.0,
+  "pickers_per_store": 2,
+  "rider_speed_kmph": 18.0,
+  "rider_count": 36,
+  "sla_minutes": 30.0,
+  "road_factor": 1.32,
+  "weather_condition": "clear",
+  "initial_inventory_multiplier": 3.5,
+  "demand_surge": {
+    "enabled": true,
+    "target_store_id": "DS-01",
+    "start_minutes": 60.0,
+    "end_minutes": 150.0,
+    "target_store_probability": 0.62
+  },
+  "traffic_windows": [
+    {
+      "start_minutes": 90.0,
+      "end_minutes": 180.0,
+      "multiplier": 1.25,
+      "condition": "evening_rush_traffic"
+    }
+  ],
+  "store_inventory_overrides": {},
+  "rider_disruption": null
+}

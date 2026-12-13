@@ -1,0 +1,30 @@
+{
+  "id": "C",
+  "name": "SKU stockout at a store",
+  "description": "Koramangala (DS-02) starts with depleted inventory on core SKUs while experiencing elevated local demand.",
+  "duration_minutes": 240.0,
+  "arrival_rate_per_hour": 42.0,
+  "pickers_per_store": 2,
+  "rider_speed_kmph": 18.0,
+  "rider_count": 30,
+  "sla_minutes": 30.0,
+  "road_factor": 1.32,
+  "weather_condition": "clear",
+  "initial_inventory_multiplier": 3.0,
+  "demand_surge": {
+    "enabled": true,
+    "target_store_id": "DS-02",
+    "start_minutes": 20.0,
+    "end_minutes": 180.0,
+    "target_store_probability": 0.58
+  },
+  "traffic_windows": [],
+  "store_inventory_overrides": {
+    "DS-02": {
+      "SKU-001": 1,
+      "SKU-002": 1,
+      "SKU-003": 2
+    }
+  },
+  "rider_disruption": null
+}

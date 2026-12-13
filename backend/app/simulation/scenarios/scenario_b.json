@@ -1,0 +1,31 @@
+{
+  "id": "B",
+  "name": "Rain + traffic spike",
+  "description": "Monsoon rainfall across Bengaluru creating a sustained speed drop and elevated delivery times.",
+  "duration_minutes": 240.0,
+  "arrival_rate_per_hour": 48.0,
+  "pickers_per_store": 2,
+  "rider_speed_kmph": 18.0,
+  "rider_count": 30,
+  "sla_minutes": 30.0,
+  "road_factor": 1.32,
+  "weather_condition": "rain",
+  "initial_inventory_multiplier": 3.0,
+  "demand_surge": {
+    "enabled": true,
+    "target_store_id": "DS-03",
+    "start_minutes": 60.0,
+    "end_minutes": 140.0,
+    "target_store_probability": 0.50
+  },
+  "traffic_windows": [
+    {
+      "start_minutes": 45.0,
+      "end_minutes": 165.0,
+      "multiplier": 1.65,
+      "condition": "rain_traffic_spike"
+    }
+  ],
+  "store_inventory_overrides": {},
+  "rider_disruption": null
+}
